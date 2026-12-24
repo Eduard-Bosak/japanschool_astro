@@ -327,7 +327,7 @@ npm run lint
 npm run lint:fix
 ```
 
-**Конфигурация:** `.eslintrc.json`
+**Конфигурация:** `eslint.config.js`
 
 - ES6+ правила
 - Единый стиль кода

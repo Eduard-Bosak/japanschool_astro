@@ -29,7 +29,7 @@ export async function GET() {
     uptime: formatUptime(Date.now() - startTime),
     memory: {
       used: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
-      total: Math.round(process.memoryUsage().heapTotal / 1024 / 1024),
-    },
+      total: Math.round(process.memoryUsage().heapTotal / 1024 / 1024)
+    }
   });
 }

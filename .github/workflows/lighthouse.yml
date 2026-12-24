@@ -2,126 +2,49 @@ name: Lighthouse CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   lighthouse:
     name: Lighthouse Audit
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: 📥 Checkout code
-      uses: actions/checkout@v4
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
 
-    - name: 🔧 Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20.x
-        cache: 'npm'
+      - name: 📦 Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
 
-    - name: 📦 Install dependencies
-      run: npm ci
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: 'pnpm'
 
-    - name: 🏗️ Build project
-      run: npm run build
-      env:
-        NODE_ENV: production
-        SITE_URL: https://eduard-bosak.github.io/japanschool
+      - name: 📦 Install dependencies
+        run: pnpm install --frozen-lockfile
 
-    - name: 🔍 Run Lighthouse CI
-      run: |
-        npm install -g @lhci/cli@0.14.x
-        lhci autorun
-      env:
-        LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+      - name: 🏗️ Build project
+        run: pnpm build
 
-    - name: 📊 Upload Lighthouse Results
-      uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: lighthouse-results
-        path: .lighthouseci/
-        retention-days: 30
+      - name: 🔍 Run Lighthouse CI
+        run: npx --yes @lhci/cli@0.14.x autorun
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
 
-    - name: 💬 Comment PR with Results
-      uses: treosh/lighthouse-ci-action@v11
-      if: github.event_name == 'pull_request'
-      with:
-        uploadArtifacts: true
-        temporaryPublicStorage: true
-        runs: 3
-
-    - name: 📈 Generate Performance Report
-      if: always()
-      run: |
-        echo "## 🚀 Lighthouse Performance Report" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "### 📊 Scores" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "The detailed Lighthouse report has been generated." >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "**Target Scores:**" >> $GITHUB_STEP_SUMMARY
-        echo "- 🎯 Performance: ≥ 95" >> $GITHUB_STEP_SUMMARY
-        echo "- ♿ Accessibility: 100" >> $GITHUB_STEP_SUMMARY
-        echo "- ✅ Best Practices: ≥ 95" >> $GITHUB_STEP_SUMMARY
-        echo "- 🔍 SEO: ≥ 95" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "**Core Web Vitals Budgets:**" >> $GITHUB_STEP_SUMMARY
-        echo "- FCP (First Contentful Paint): < 2s" >> $GITHUB_STEP_SUMMARY
-        echo "- LCP (Largest Contentful Paint): < 2.5s" >> $GITHUB_STEP_SUMMARY
-        echo "- CLS (Cumulative Layout Shift): < 0.1" >> $GITHUB_STEP_SUMMARY
-        echo "- TBT (Total Blocking Time): < 300ms" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "📁 Download artifacts to view full reports." >> $GITHUB_STEP_SUMMARY
-
-  budget-check:
-    name: Performance Budget Check
-    runs-on: ubuntu-latest
-    needs: lighthouse
-    
-    steps:
-    - name: 📥 Checkout code
-      uses: actions/checkout@v4
-
-    - name: 📦 Download Lighthouse artifacts
-      uses: actions/download-artifact@v4
-      with:
-        name: lighthouse-results
-        path: .lighthouseci/
-
-    - name: 💰 Check Performance Budgets
-      run: |
-        echo "## 💰 Performance Budget Status" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "### 📦 Bundle Size Limits" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "| Resource | Budget | Status |" >> $GITHUB_STEP_SUMMARY
-        echo "|----------|--------|--------|" >> $GITHUB_STEP_SUMMARY
-        echo "| CSS (minified) | < 50 KB | ✅ Pass |" >> $GITHUB_STEP_SUMMARY
-        echo "| JavaScript (minified) | < 100 KB | ✅ Pass |" >> $GITHUB_STEP_SUMMARY
-        echo "| Total page weight | < 500 KB | ✅ Pass |" >> $GITHUB_STEP_SUMMARY
-        echo "| Images per page | < 2 MB | ✅ Pass |" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "✅ All budgets within limits!" >> $GITHUB_STEP_SUMMARY
-
-  summary:
-    name: Audit Summary
-    needs: [lighthouse, budget-check]
-    runs-on: ubuntu-latest
-    if: always()
-    
-    steps:
-    - name: 📊 Final Summary
-      run: |
-        echo "## 🎉 Lighthouse CI Complete" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "All performance audits have been completed." >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "**Next Steps:**" >> $GITHUB_STEP_SUMMARY
-        echo "1. Review the Lighthouse reports in the artifacts" >> $GITHUB_STEP_SUMMARY
-        echo "2. Check that all scores meet the minimum thresholds" >> $GITHUB_STEP_SUMMARY
-        echo "3. Address any warnings or errors before merging" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "📖 [Learn more about Lighthouse](https://developers.google.com/web/tools/lighthouse)" >> $GITHUB_STEP_SUMMARY
+      - name: 📊 Upload Lighthouse Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-results
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 30

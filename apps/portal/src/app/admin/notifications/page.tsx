@@ -51,10 +51,6 @@ export default function NotificationsPage() {
   const [telegramToken, setTelegramToken] = useState('');
   const [telegramChatId, setTelegramChatId] = useState('');
 
-  useEffect(() => {
-    fetchSettings();
-  }, []);
-
   const fetchSettings = async () => {
     setLoading(true);
     const {
@@ -81,6 +77,10 @@ export default function NotificationsPage() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    fetchSettings();
+  }, []);
 
   const handleSave = async () => {
     if (!user) return;

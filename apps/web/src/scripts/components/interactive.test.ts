@@ -21,7 +21,7 @@ describe('Interactive Elements', () => {
 
   afterEach(() => {
     // Cleanup any created elements
-    document.querySelectorAll('.tooltip, .back-to-top').forEach(el => el.remove());
+    document.querySelectorAll('.tooltip, .back-to-top').forEach((el) => el.remove());
   });
 
   describe('Tooltips', () => {
@@ -122,7 +122,7 @@ describe('Interactive Elements', () => {
 
       initSmoothScroll();
 
-      document.querySelectorAll('a').forEach(link => link.click());
+      document.querySelectorAll('a').forEach((link) => link.click());
 
       // Should not scroll for empty hashes
       expect(scrollToSpy).not.toHaveBeenCalled();
@@ -194,7 +194,7 @@ describe('Interactive Elements', () => {
       initCopyToClipboard();
 
       const button = document.querySelector('button')!;
-      
+
       // Should not throw
       expect(() => button.click()).not.toThrow();
     });

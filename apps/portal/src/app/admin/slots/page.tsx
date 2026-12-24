@@ -35,7 +35,7 @@ import {
 } from 'lucide-react';
 import { logActivity } from '@/lib/activity-logger';
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
 import { SlotGeneratorDialog } from '@/components/admin/slot-generator-dialog';
 import type { Slot } from '@/types';
 
@@ -53,21 +53,6 @@ export default function SlotsPage() {
 
   // Track previous date to prevent duplicate fetches
   const prevDateRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (date) {
-      const dateKey = `${date.toDateString()}-${viewMode}`;
-      // Skip if same date/mode was already fetched
-      if (prevDateRef.current === dateKey) return;
-      prevDateRef.current = dateKey;
-
-      if (viewMode === 'day') {
-        fetchSlots(date);
-      } else {
-        fetchMonthSlots(date);
-      }
-    }
-  }, [date, viewMode]);
 
   const fetchSlots = async (selectedDate: Date) => {
     setLoading(true);
@@ -127,6 +112,21 @@ export default function SlotsPage() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (date) {
+      const dateKey = `${date.toDateString()}-${viewMode}`;
+      // Skip if same date/mode was already fetched
+      if (prevDateRef.current === dateKey) return;
+      prevDateRef.current = dateKey;
+
+      if (viewMode === 'day') {
+        fetchSlots(date);
+      } else {
+        fetchMonthSlots(date);
+      }
+    }
+  }, [date, viewMode]);
 
   const createSlot = async (hour: number) => {
     if (!date) return;
@@ -342,11 +342,7 @@ export default function SlotsPage() {
       slot.student_id || '-' // Using student_id as profiles.email is not available
     ]);
 
-    (
-      doc as unknown as {
-        autoTable: (options: { head: string[][]; body: string[][]; startY: number }) => void;
-      }
-    ).autoTable({
+    autoTable(doc, {
       head: [['Date & Time', 'Status', 'Student']],
       body: tableData,
       startY: 30
