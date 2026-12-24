@@ -38,7 +38,7 @@ npx eslint src/scripts/main.ts
 npx eslint src/**/*.js --format stylish
 ```
 
-### Конфигурация (.eslintrc.json)
+### Конфигурация (eslint.config.js)
 
 ```json
 {
@@ -403,12 +403,12 @@ if (process.env.NODE_ENV !== 'production') {
 
 При каждом push/PR автоматически запускаются:
 
-1. **Build & Test** (build.yml)
+1. **Build & Test** (ci.yml)
    - Установка зависимостей
    - Сборка проекта
    - Проверка размеров файлов
 
-2. **Lint** (build.yml)
+2. **Lint** (ci.yml)
    - Prettier форматирование
    - ESLint проверка
    - Поиск TODO/FIXME
@@ -421,7 +421,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 ### Workflows
 
-#### .github/workflows/build.yml
+#### .github/workflows/ci.yml
 
 ```yaml
 - name: 🎨 Run Prettier Check
@@ -599,7 +599,7 @@ npx eslint --print-config src/scripts/main.ts
 npm list eslint-config-prettier
 
 # Проверить порядок в extends
-# .eslintrc.json должен содержать "prettier" в конце
+# eslint.config.js должен содержать "prettier" в конце
 ```
 
 ### Lighthouse CI падает

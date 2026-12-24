@@ -11,6 +11,8 @@ export type TariffPlan = {
   slug: string;
   price_monthly: number;
   lessons_per_month: number;
+  price_per_lesson: number;
+  discount_percent: number;
   description: string | null;
   features: string[];
   color: string;

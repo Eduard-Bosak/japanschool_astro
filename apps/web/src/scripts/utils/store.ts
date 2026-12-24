@@ -50,7 +50,7 @@ type StoreListener<K extends keyof StoreSchema> = (value: StoreSchema[K] | null)
  * });
  */
 class TypedStore {
-  private listeners: Map<keyof StoreSchema, Set<Function>>;
+  private listeners: Map<keyof StoreSchema, Set<(data: never) => void>>;
 
   constructor() {
     this.listeners = new Map();
@@ -138,7 +138,7 @@ class TypedStore {
     if (callbacks) {
       callbacks.forEach((callback) => {
         try {
-          callback(value);
+          callback(value as never);
         } catch (error) {
           console.error(`[Store] Error in ${String(key)} listener:`, error);
         }

@@ -614,7 +614,7 @@ export default function TariffsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Удалить тариф?</AlertDialogTitle>
             <AlertDialogDescription>
-              Тариф "{tariffToDelete?.name}" будет удалён. Студенты с этим тарифом останутся без
+              Тариф «{tariffToDelete?.name}» будет удалён. Студенты с этим тарифом останутся без
               подписки.
             </AlertDialogDescription>
           </AlertDialogHeader>

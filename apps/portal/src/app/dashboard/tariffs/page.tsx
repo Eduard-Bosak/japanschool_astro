@@ -9,7 +9,7 @@ import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import type { TariffPlan } from '@/types';
 import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
 const tariffIcons: Record<string, React.ReactNode> = {
   trial: <Gift className="w-5 h-5" />,
@@ -18,7 +18,7 @@ const tariffIcons: Record<string, React.ReactNode> = {
   premium: <Crown className="w-5 h-5" />
 };
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -28,7 +28,7 @@ const containerVariants = {
   }
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 20, scale: 0.95 },
   visible: {
     opacity: 1,

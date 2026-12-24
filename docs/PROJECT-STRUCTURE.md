@@ -10,7 +10,7 @@
 japanschool/
 ├── .editorconfig           # IDE настройки форматирования
 ├── .eslintignore          # Исключения для ESLint
-├── .eslintrc.json         # Конфигурация ESLint
+├── eslint.config.js        # Конфигурация ESLint
 ├── .gitignore             # Исключения для Git
 ├── .prettierignore        # Исключения для Prettier
 ├── .prettierrc.json       # Конфигурация Prettier

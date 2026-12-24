@@ -1,6 +1,7 @@
 # Dependencies
 node_modules/
 package-lock.json
+pnpm-lock.yaml
 yarn.lock
 
 # Build artifacts
@@ -14,6 +15,11 @@ dist/
 .lighthouseci/
 
 # Generated files
+.astro/
+playwright-report/
+test-results/
+.next/
+next-env.d.ts
 public/
 img-manifest.json
 

@@ -44,3 +44,7 @@ yarn-error.log*
 # OS files / Системные файлы
 .DS_Store
 desktop.ini
+
+# Test output / Результаты тестов
+apps/web/test-results/
+apps/web/playwright-report/

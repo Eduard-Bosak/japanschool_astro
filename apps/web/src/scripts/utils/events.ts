@@ -46,7 +46,7 @@ export interface AppEvents {
  * eventBus.emit('theme:changed', { theme: 'blue' }); // ❌ Compile error!
  */
 class TypedEventBus {
-  private events: Map<keyof AppEvents, Set<Function>>;
+  private events: Map<keyof AppEvents, Set<(data: never) => void>>;
 
   constructor() {
     this.events = new Map();
@@ -90,7 +90,7 @@ class TypedEventBus {
       const data = args[0];
       callbacks.forEach((callback) => {
         try {
-          callback(data);
+          callback(data as never);
         } catch (error) {
           console.error(`[EventBus] Error in ${String(event)} handler:`, error);
         }

@@ -111,7 +111,7 @@ npm run lighthouse
 
 После push в GitHub автоматически запускаются:
 
-### Build & Lint (build.yml)
+### Build & Lint (ci.yml)
 
 - ✅ Prettier форматирование
 - ✅ ESLint проверка
